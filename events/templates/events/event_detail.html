@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ event.title }}</title>
+</head>
+<body>
+    <h1>{{ event.title }}</h1>
+    <p><strong>Date:</strong> {{ event.date }}</p>
+    <p><strong>Location:</strong> {{ event.location }}</p>
+    <p><strong>Description:</strong> {{ event.description }}</p>
+    <p><strong>Seats Left:</strong> {{ event.seats_left }}</p>
+
+    <a href="{% url 'register_event' event.id %}">Register for this event</a>
+    <br>
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

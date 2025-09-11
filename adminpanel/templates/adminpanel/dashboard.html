@@ -1,0 +1,95 @@
+{% extends "events/base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Admin Dashboard</h2>
+    <a href="{% url 'add_event' %}" class="btn btn-primary mb-3">Add Event</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Date</th>
+                <th>Seats</th>
+                <th>Available</th>
+                <th>Full</th>
+                <th>Expired</th>
+                <th>Registered Users</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for event in events %}
+            <tr>
+                <td>{{ event.title }}</td>
+                <td>{{ event.date|date:"Y-m-d H:i" }}</td>
+                <td>{{ event.seats }}</td>
+                <td>{{ event.available_seats }}</td>
+                <td>{% if event.is_full %}Yes{% else %}No{% endif %}</td>
+                <td>{% if event.is_expired %}Yes{% else %}No{% endif %}</td>
+                <td>
+                    {% if event.attendees.exists %}
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#usersModal{{ event.id }}">
+                            Click to View ({{ event.attendees.count }})
+                        </a>
+
+                        <!-- Modal -->
+                        <div class="modal fade" id="usersModal{{ event.id }}" tabindex="-1" aria-labelledby="usersModalLabel{{ event.id }}" aria-hidden="true">
+                          <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                            <div class="modal-content">
+                              <div class="modal-header">
+                                <h5 class="modal-title" id="usersModalLabel{{ event.id }}">
+                                    Registered Users for {{ event.title }}
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                              </div>
+                              <div class="modal-body">
+                                {% if event.attendees.all %}
+                                  <table class="table table-bordered">
+                                    <thead>
+                                      <tr>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        {% comment %} <th>Full Name</th> {% endcomment %}
+                                        
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      {% for user in event.attendees.all %}
+                                      <tr>
+                                        <td>{{ user.username }}</td>
+                                        <td>{{ user.email }}</td>
+                                        {% comment %} <td>{{ user.full_name }}</td> {% endcomment %}
+                                        
+                                      </tr>
+                                      {% endfor %}
+                                    </tbody>
+                                  </table>
+                                {% else %}
+                                  <p>No users registered yet.</p>
+                                {% endif %}
+                              </div>
+                              <div class="modal-footer">
+                                <a href="{% url 'export_event_users' event.id %}" class="btn btn-success">Export to Excel</a>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    {% else %}
+                        None
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'edit_event' event.id %}" class="btn btn-sm btn-warning mb-1">Edit</a>
+                    <a href="{% url 'delete_event' event.id %}" class="btn btn-sm btn-danger mb-1">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" class="text-center">No events yet</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

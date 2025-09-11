@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Successful</title>
+</head>
+<body>
+    <h2>Registration Successful!</h2>
+    <p>You have successfully registered for <strong>{{ event.title }}</strong>.</p>
+    <p>Date: {{ event.date }}</p>
+    <p>Location: {{ event.location }}</p>
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>
